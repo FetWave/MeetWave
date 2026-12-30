@@ -3,7 +3,6 @@ using MeetWave.Helper;
 using MeetWave.Services;
 using Microsoft.AspNetCore.Components;
 using Radzen.Blazor;
-using Radzen.Blazor.Rendering;
 
 namespace MeetWave.Pages.Messages
 {
@@ -19,7 +18,7 @@ namespace MeetWave.Pages.Messages
         [Inject]
         private NavigationManager Navigation { get; set; }
 
-        private Popup popup;
+        private RadzenPopup popup;
         private IList<RadzenButton> buttons = [];
 #nullable enable
 

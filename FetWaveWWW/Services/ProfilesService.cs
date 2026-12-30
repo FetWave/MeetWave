@@ -1,15 +1,9 @@
 ﻿using MeetWave.Data;
-using MeetWave.Data.DTOs.Events;
 using MeetWave.Data.DTOs.Profile;
-using Google.Apis.Gmail.v1.Data;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.ChangeTracking.Internal;
 using Microsoft.Extensions.Caching.Memory;
-using Microsoft.Identity.Client;
 using System.Linq.Dynamic.Core;
-using System.Runtime.CompilerServices;
-
 namespace MeetWave.Services
 {
     public class ProfilesService
