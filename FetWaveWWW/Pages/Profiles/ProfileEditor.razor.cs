@@ -1,8 +1,6 @@
 ﻿using MeetWave.Data.DTOs.Profile;
 using MeetWave.Services;
 using Microsoft.AspNetCore.Components;
-using Microsoft.EntityFrameworkCore.Diagnostics;
-using Radzen;
 using static MeetWave.Pages.Events.RegionSelector;
 
 namespace MeetWave.Pages.Profiles

@@ -8,7 +8,7 @@ namespace MeetWave.Helper
     {
         public static async Task<string> GetRsvpMemberList(EventsService events, int eventId, bool isOrganizer, RsvpStateEnum? status = null)
         {
-            
+
             IEnumerable<EventRSVP> rsvps;
             if (status != null)
             {

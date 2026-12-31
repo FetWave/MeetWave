@@ -1,14 +1,7 @@
-﻿using MeetWave.Data.DTOs.Events;
-using MeetWave.Services;
-using Microsoft.AspNetCore.Authorization;
+﻿using MeetWave.Services;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
-using Microsoft.Extensions.Logging;
-using System.Runtime.CompilerServices;
 
 namespace MeetWave.Pages.Admin
 {

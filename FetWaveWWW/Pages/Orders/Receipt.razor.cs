@@ -3,7 +3,6 @@ using MeetWave.Helper;
 using MeetWave.Services;
 using MeetWave.Services.Interfaces;
 using Microsoft.AspNetCore.Components;
-using Microsoft.AspNetCore.SignalR;
 using System.Web;
 
 namespace MeetWave.Pages.Orders
@@ -52,7 +51,7 @@ namespace MeetWave.Pages.Orders
                 return;
             }
 
-            foreach(var receipt in orderReceipts.Where(r => r != null))
+            foreach (var receipt in orderReceipts.Where(r => r != null))
             {
                 var details = await Payments.GetReceiptDetails(receipt!.ReceiptId!);
                 if (receipt?.PaidTS == null && details?.Status == ReceiptDetails.PaidStatus.Paid)

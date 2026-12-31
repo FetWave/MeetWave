@@ -1,6 +1,4 @@
-﻿using MeetWave.Data.DTOs.Events;
-using Microsoft.AspNetCore.Identity;
-using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.AspNetCore.Identity;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace MeetWave.Data.DTOs.Messages

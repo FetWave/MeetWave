@@ -1,6 +1,5 @@
 ﻿using MeetWave.Data.DTOs.Events;
 using MeetWave.Services;
-using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.AspNetCore.Components;
 
 namespace MeetWave.Pages.Events

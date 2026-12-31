@@ -1,6 +1,6 @@
+using Ixnas.AltchaNet;
 using MeetWave.Data;
 using MeetWave.Services;
-using Ixnas.AltchaNet;
 using MeetWave.Services.Interfaces;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
@@ -107,7 +107,7 @@ var seedService = scope.ServiceProvider.GetService<SeedDataService>();
 await seedService?.SeedEventInfra();
 await seedService?.SeedProfileInfra();
 
-switch ((app.Configuration["PaymentProcessor"]?? string.Empty).ToLower())
+switch ((app.Configuration["PaymentProcessor"] ?? string.Empty).ToLower())
 {
     case "stripe":
         var privateKey = app.Configuration["Authentication:Stripe:PrivateApiKey"];

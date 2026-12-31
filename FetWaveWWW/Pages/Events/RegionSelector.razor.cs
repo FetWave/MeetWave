@@ -1,7 +1,6 @@
 ﻿using MeetWave.Data.DTOs.Events;
 using MeetWave.Services;
 using Microsoft.AspNetCore.Components;
-using System.Diagnostics.Contracts;
 
 namespace MeetWave.Pages.Events
 {
@@ -92,7 +91,7 @@ namespace MeetWave.Pages.Events
                 p.region = regionId.ToString();
                 await OnRegionChange.InvokeAsync(p);
             }
-            
+
         }
     }
 }

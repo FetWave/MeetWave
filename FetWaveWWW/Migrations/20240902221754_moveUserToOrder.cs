@@ -40,7 +40,7 @@ namespace MeetWave.Migrations
                 column: "UserId",
                 principalTable: "AspNetUsers",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.NoAction, 
+                onDelete: ReferentialAction.NoAction,
                 onUpdate: ReferentialAction.NoAction);
         }
 

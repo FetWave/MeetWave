@@ -1,8 +1,6 @@
-﻿using MeetWave.Data.DTOs.Events;
-using MeetWave.Data.DTOs.Profile;
+﻿using MeetWave.Data.DTOs.Profile;
 using MeetWave.Services;
 using Microsoft.AspNetCore.Components;
-using System.Diagnostics.Contracts;
 
 namespace MeetWave.Pages.Profiles
 {

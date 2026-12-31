@@ -1,6 +1,5 @@
 ﻿using Google.Apis.Auth.OAuth2;
 using Google.Apis.Calendar.v3;
-using Google.Apis.Calendar.v3.Data;
 using Google.Apis.Gmail.v1;
 using Google.Apis.Gmail.v1.Data;
 using Google.Apis.Services;
@@ -21,7 +20,7 @@ namespace MeetWave.Services
         {
             cache = memoryCache;
 
-            string[] Scopes = [ GmailService.Scope.MailGoogleCom];
+            string[] Scopes = [GmailService.Scope.MailGoogleCom];
 
             ServiceAccountCredential? credential;
 

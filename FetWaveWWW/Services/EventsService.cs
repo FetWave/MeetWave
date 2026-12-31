@@ -1,14 +1,12 @@
 ﻿using MeetWave.Data;
 using MeetWave.Data.DTOs.Events;
-using Google.Apis.Logging;
+using MeetWave.Helper;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking.Internal;
 using Microsoft.Extensions.Caching.Memory;
 using Radzen;
-using MeetWave.Helper;
 using System.Text.RegularExpressions;
-using System.Runtime.InteropServices.Marshalling;
-using Microsoft.AspNetCore.Identity;
 
 namespace MeetWave.Services
 {
@@ -79,7 +77,7 @@ namespace MeetWave.Services
             => await _cache.GetOrCreateAsync($"Events:RSVPs:{eventId}", async entry =>
                 {
                     entry.AbsoluteExpiration = DateTime.UtcNow.AddSeconds(30);
-                    
+
                     return await _context.RSVPs
                         .Include(r => r.User)
                         .Include(r => r.State)
@@ -237,7 +235,7 @@ namespace MeetWave.Services
         public async Task<IList<EventRSVP>> GetRsvpsForCheckinCodeUnsafe(int eventId, string code)
         {
             var r = new Regex(@"^[a-zA-Z0-9]*$");
-            return r.IsMatch(code) ? await GetRsvpsForCheckinCode(eventId, code) : throw new Exception("Invalid checkin code"); 
+            return r.IsMatch(code) ? await GetRsvpsForCheckinCode(eventId, code) : throw new Exception("Invalid checkin code");
         }
 
         public async Task<bool> CheckIn(int id, Guid userId)

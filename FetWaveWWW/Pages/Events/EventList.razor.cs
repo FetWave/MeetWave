@@ -84,17 +84,17 @@ namespace MeetWave.Pages.Events
                     ? await Events.GetEventsForState(CalendarStartDate, CalendarEndDate, StateCode)
                     : await Events.GetEventsForRegion(CalendarStartDate, CalendarEndDate, RegionId ?? throw new Exception("Invalid region selection"));
 
-                foreach(var e in CalendarEvents ?? [])
+                foreach (var e in CalendarEvents ?? [])
                 {
                     EventRsvps[e.Id] = await Events.GetRSVPsForEvent(e.Id) ?? [];
                 }
 
-                
+
             }
 
             StateHasChanged();
         }
-        
+
         private Guid? UserId { get; set; }
 
         private DateTime CalendarStartDate { get; set; } = DateTime.Now.Date;

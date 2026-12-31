@@ -1,5 +1,4 @@
 ﻿using MeetWave.Data.DTOs.Events;
-using MeetWave.Data.DTOs.Messages;
 using MeetWave.Data.DTOs.Payments;
 using MeetWave.Helper;
 using MeetWave.Services;
@@ -8,7 +7,6 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Identity;
 using Radzen.Blazor;
-using System.Drawing.Text;
 using System.Text;
 using System.Web;
 using static MeetWave.Helper.PaymentWrapper;
@@ -79,7 +77,7 @@ namespace MeetWave.Pages.Events
 
         private string? GoingHTML { get; set; }
         private string? InterestedHTML { get; set; }
-        
+
         private Guid? UserId { get; set; }
 
         private EventRSVP? UserRsvp { get; set; }
@@ -300,7 +298,7 @@ namespace MeetWave.Pages.Events
                 + "<br/>"
                 + $"<a href=\"{Navigation.BaseUri}invoices/{calendarEvent.Id}\">VIEW INVOICE</a>"
                 + FormatLineItems();
-            var contextSubject =   $"Fetwave event Invoice {(!string.IsNullOrEmpty(EmailSubject) ? (" - " + EmailSubject) : string.Empty)}";
+            var contextSubject = $"Fetwave event Invoice {(!string.IsNullOrEmpty(EmailSubject) ? (" - " + EmailSubject) : string.Empty)}";
 
             await Messages.StartGroupMessageBCC(UserId.ToString()!, InvoiceRecipients?.Select(r => r.Id) ?? [], contextSubject, contextBody);
 
@@ -314,7 +312,7 @@ namespace MeetWave.Pages.Events
 
         private string FormatLineItems()
         {
-            return "<ul>" + string.Join("<br/>", (LineItems ?? []).Select(li => $"<li>{HttpUtility.HtmlEncode(li.Name)} x {li.Quantity} @ {StringHelper.GetDisplayPriceFromCents(li.UnitPriceCents)}</li>")) + "</ul>" 
+            return "<ul>" + string.Join("<br/>", (LineItems ?? []).Select(li => $"<li>{HttpUtility.HtmlEncode(li.Name)} x {li.Quantity} @ {StringHelper.GetDisplayPriceFromCents(li.UnitPriceCents)}</li>")) + "</ul>"
                 + $"<p>Total : {StringHelper.GetDisplayPriceFromCents((LineItems ?? []).Sum(li => li.GetTotal()))}</p>";
         }
 
@@ -328,7 +326,7 @@ namespace MeetWave.Pages.Events
         {
             if (!(LineItems?.Any() ?? false)) return false;
 
-            foreach(var li in LineItems ?? [])
+            foreach (var li in LineItems ?? [])
             {
                 if (string.IsNullOrWhiteSpace(li.Name) || li.Quantity <= 0 || li.UnitPriceCents <= 0)
                     return false;

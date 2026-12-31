@@ -1,13 +1,9 @@
-using Microsoft.Azure.Functions.Worker;
 using MeetWave.Data;
-using MeetWave.Data.DTOs.Email;
-using MeetWave.Services;
 using MeetWave.Data.DTOs;
-using Radzen.Documents.Spreadsheet;
-using System.CodeDom;
+using MeetWave.Data.DTOs.Email;
 using MeetWave.Data.DTOs.Messages;
-using Microsoft.IdentityModel.Tokens;
-using Microsoft.EntityFrameworkCore.Metadata.Conventions;
+using MeetWave.Services;
+using Microsoft.Azure.Functions.Worker;
 
 namespace MeetWave.Functions
 {
@@ -27,7 +23,7 @@ namespace MeetWave.Functions
                         && e.AttemptCount <= 5);
                 await SendEmails(emailsToSend);
             }
-            catch (Exception ex) 
+            catch (Exception ex)
             {
                 _logger.LogError(ex, "failed to send emails");
             }
@@ -106,7 +102,7 @@ namespace MeetWave.Functions
                     }
                     e.Success = true;
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
                     _logger.LogError(ex, "failed to send email {EmailId}", e.Id);
                     e.Success = false;

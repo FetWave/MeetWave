@@ -73,7 +73,7 @@ namespace MeetWave.Services
 
                 _context.Entry(profile).State = EntityState.Modified;
             }
-                
+
             await _context.SaveChangesAsync();
             return profile;
         }

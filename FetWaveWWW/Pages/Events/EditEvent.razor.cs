@@ -3,8 +3,6 @@ using MeetWave.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Forms;
-using Microsoft.AspNetCore.Identity.UI;
-using System.Runtime.CompilerServices;
 using static MeetWave.Pages.Events.DatetimePicker;
 using static MeetWave.Pages.Events.RegionSelector;
 
@@ -65,7 +63,7 @@ namespace MeetWave.Pages.Events
                 else
                 {
                     SelectedEvent = new CalendarEvent()
-                    { 
+                    {
                         CreatedUserId = UserId.ToString(),
                         StartDate = DateTime.Now,
                         EndDate = DateTime.Now.AddHours(3),
@@ -107,16 +105,16 @@ namespace MeetWave.Pages.Events
             SelectedEvent!.RegionId = int.Parse(args.region!);
         }
 
-		private void StartDateChange(OnDatetimePickerChangeCallbackArgs args)
-		{
-			SelectedEvent!.StartDate = args.DateTime;
-		}
+        private void StartDateChange(OnDatetimePickerChangeCallbackArgs args)
+        {
+            SelectedEvent!.StartDate = args.DateTime;
+        }
 
-		private void EndDateChange(OnDatetimePickerChangeCallbackArgs args)
-		{
-			SelectedEvent!.EndDate = args.DateTime;
-		}
-		private async void SaveEvent()
+        private void EndDateChange(OnDatetimePickerChangeCallbackArgs args)
+        {
+            SelectedEvent!.EndDate = args.DateTime;
+        }
+        private async void SaveEvent()
         {
             if (SelectedEvent!.Id > 0)
             {

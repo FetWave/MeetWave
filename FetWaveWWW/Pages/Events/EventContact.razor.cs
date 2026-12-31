@@ -5,7 +5,6 @@ using MeetWave.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.Extensions.Logging;
 
 namespace MeetWave.Pages.Events
 {
@@ -177,7 +176,7 @@ namespace MeetWave.Pages.Events
                 await Emails.EmailListAsync(toEmails!, contextSubject, contextBody);
                 EmailFeedback = "Email sent";
             }
-                
+
         }
 
     }

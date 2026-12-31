@@ -2,7 +2,6 @@
 using MeetWave.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Components;
-using Radzen;
 
 namespace MeetWave.Pages.Profiles
 {
@@ -67,7 +66,7 @@ namespace MeetWave.Pages.Profiles
                     {
                         Profile = profile;
                     }
-                    
+
                 }
             }
         }

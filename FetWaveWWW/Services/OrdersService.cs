@@ -1,9 +1,8 @@
 ﻿using MeetWave.Data;
-using MeetWave.Data.DTOs.Payments;
-using Microsoft.EntityFrameworkCore;
-using MeetWave.Services.Interfaces;
-using System.Collections.Generic;
 using MeetWave.Data.DTOs.Events;
+using MeetWave.Data.DTOs.Payments;
+using MeetWave.Services.Interfaces;
+using Microsoft.EntityFrameworkCore;
 
 namespace MeetWave.Services
 {
@@ -66,7 +65,7 @@ namespace MeetWave.Services
             => await _context.Inventory
                 .Include(o => o.LineItems)
                 .Where(i => i.Id == inventoryId)
-                .SelectMany(i => i.LineItems ?? new OrderLineItem[] { new() { ItemQuantity = 0} })
+                .SelectMany(i => i.LineItems ?? new OrderLineItem[] { new() { ItemQuantity = 0 } })
                 .SumAsync(li => li.ItemQuantity);
 
         public async Task<bool> InventoryAvailable(int inventoryId)
@@ -80,7 +79,7 @@ namespace MeetWave.Services
                 .Include(o => o.Receipt)
                 .Where(o => o.EventId == eventId)
                 .ToListAsync();
-        
+
         private async Task<bool> IsInventoryAvailable(IEnumerable<Helper.PaymentWrapper.InventoryLineItem> lineItems)
         {
             foreach (var li in lineItems)
@@ -234,8 +233,8 @@ namespace MeetWave.Services
             if (i == null || i.DeleteTS != null)
                 return false;
             i.DeleteTS = DateTime.Now;
-            i.DeleteUserId = userId.ToString(); 
-                
+            i.DeleteUserId = userId.ToString();
+
             await _context.SaveChangesAsync();
 
             return true;

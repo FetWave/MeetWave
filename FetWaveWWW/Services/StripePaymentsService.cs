@@ -92,7 +92,7 @@ namespace MeetWave.Services
                     var total = lineItems.Select(li => li.Quantity * li.UnitPriceCents).Sum();
                     fee = (total * feePercent) / 100;
                 }
-                
+
                 var options = new SessionCreateOptions
                 {
                     LineItems = lineItems.Select(li => new SessionLineItemOptions()

@@ -1,9 +1,7 @@
 ﻿using MeetWave.Data;
 using MeetWave.Data.DTOs.Messages;
 using MeetWave.Helper;
-using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Query.Internal;
 
 namespace MeetWave.Services
 {
@@ -98,7 +96,7 @@ namespace MeetWave.Services
                     count++;
                 }
             }
-            
+
             return count;
         }
 
@@ -121,14 +119,14 @@ namespace MeetWave.Services
         {
             var threads = await GetRecentThreadIds(userId, threadTakeCount);
             var messages = new List<MessageWrapper?>();
-            foreach (var  threadId in threads)
+            foreach (var threadId in threads)
             {
                 messages.Add(await GetMessageThread(userId, threadId, lineTakeCount));
             }
             return messages.OrderByDescending(t => t?.LastMessageTS);
         }
 
-        public async Task<bool> SendMessage(string senderId, string body, string? recipientId = null, string? subject = null,  long? threadId = null)
+        public async Task<bool> SendMessage(string senderId, string body, string? recipientId = null, string? subject = null, long? threadId = null)
         {
             try
             {
@@ -151,12 +149,12 @@ namespace MeetWave.Services
                     thread = threadEntity.Entity;
 
                     var recipient = await _context.AddAsync<MessageRecipient>(new()
-                        {
-                            ThreadId = thread.Id,
-                            AddedByUserId = senderId,
-                            RecipientUserId = recipientId
-                        });
-                        await _context.SaveChangesAsync();
+                    {
+                        ThreadId = thread.Id,
+                        AddedByUserId = senderId,
+                        RecipientUserId = recipientId
+                    });
+                    await _context.SaveChangesAsync();
                 }
 
                 var line = await _context.AddAsync<MessageLine>(new()

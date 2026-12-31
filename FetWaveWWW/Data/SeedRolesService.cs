@@ -1,5 +1,4 @@
-﻿using MeetWave.Data.DTOs.Events;
-using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Identity;
 using System.Text.Json;
 
 namespace MeetWave.Data
@@ -40,7 +39,7 @@ namespace MeetWave.Data
                         continue;
                 }
 
-                foreach(var u in r.Users)
+                foreach (var u in r.Users)
                 {
                     var user = await userManeger.FindByEmailAsync(u);
                     if (user != null)

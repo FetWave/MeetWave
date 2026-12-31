@@ -1,19 +1,19 @@
-﻿using MeetWave.Services.Interfaces;
-using Microsoft.AspNetCore.Identity.UI.Services;
+﻿using MailKit;
 using MailKit.Net.Smtp;
-using MailKit;
+using MeetWave.Services.Interfaces;
+using Microsoft.AspNetCore.Identity.UI.Services;
 using MimeKit;
 
 namespace MeetWave.Services
 {
-    public class SMTPEmailSender: IEmailSender, IExternalEmailSender
+    public class SMTPEmailSender : IEmailSender, IExternalEmailSender
     {
         private readonly string server;
         private readonly int port;
         private bool useSSL;
         private readonly string fromEmail;
         private readonly string password;
-        public SMTPEmailSender(IConfiguration configuration) 
+        public SMTPEmailSender(IConfiguration configuration)
         {
             fromEmail = configuration["Authentication:SMTP:Username"]!;
             server = configuration["Authentication:SMTP:Server"]!;
@@ -36,7 +36,7 @@ namespace MeetWave.Services
             }
         }
 
-            public async Task EmailListAsync(IEnumerable<string> emails, string subject, string body)
+        public async Task EmailListAsync(IEnumerable<string> emails, string subject, string body)
         {
             var mail = new MimeMessage();
 
@@ -68,7 +68,7 @@ namespace MeetWave.Services
             {
                 SendMesssage(mail);
             }
-            catch (Exception ex) 
+            catch (Exception ex)
             {
                 var a = ex;
             }

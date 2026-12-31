@@ -38,7 +38,7 @@ namespace MeetWave.Pages.Messages
                 UserMessages = await MessagesService.GetMessages(UserId.ToString()!);
                 buttons = UserMessages?.Select(_ => new RadzenButton()).ToList();
 
-                foreach(var message in UserMessages ?? [])
+                foreach (var message in UserMessages ?? [])
                 {
                     if ((message?.Thread?.Id ?? 0) == 0 || (!message?.Lines?.Any() ?? true))
                     {
@@ -48,7 +48,7 @@ namespace MeetWave.Pages.Messages
                     var isNew = recent != null && recent.Author.Id != UserId.ToString() && !recent.Reads.Any(r => r.Recipient.RecipientUserId == UserId.ToString());
                     IsThreadNew[message!.Thread!.Id] = isNew;
                 }
-                
+
             }
         }
 
@@ -72,7 +72,7 @@ namespace MeetWave.Pages.Messages
 
         private async Task RefreshCurrentChat(long threadId)
         {
-            UserMessages = await MessagesService.GetMessages(UserId.ToString()!); 
+            UserMessages = await MessagesService.GetMessages(UserId.ToString()!);
             lines = (UserMessages?.FirstOrDefault(m => m?.Thread?.Id == threadId)?.Lines ?? [])?
                 .Where(l => l != null).Select(l => l!) ?? [];
         }

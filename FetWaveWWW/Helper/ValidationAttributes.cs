@@ -14,9 +14,9 @@ namespace MeetWave.Helper
 
             DateTime? endDate = (DateTime?)endDateProperty?.GetValue(validationContext.ObjectInstance, null);
 
-            if ((DateTime)value! < endDate) 
+            if ((DateTime)value! < endDate)
             {
-                return ValidationResult.Success!;   
+                return ValidationResult.Success!;
             }
 
             return new ValidationResult(!string.IsNullOrEmpty(ErrorMessage) ? ErrorMessage : $"Date must be before {endDateProperty?.Name}"); // if fail
