@@ -16,7 +16,7 @@ partial class MeetWaveContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261231000544_fixEmailEventLink";
+    public override string LastMigrationId => "20261231011612_refactorMessages";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -75,7 +75,7 @@ partial class MeetWaveContextModelSnapshot : ModelSnapshot
                 b.Property<int?>("CalendarEventId")
                     .HasColumnType("int");
 
-                b.Property<int?>("EmailDomain")
+                b.Property<int?>("Domain")
                     .HasColumnType("int");
 
                 b.Property<int?>("EventRecipientFilter")
@@ -455,6 +455,56 @@ partial class MeetWaveContextModelSnapshot : ModelSnapshot
                 b.HasIndex("CreatedUserId");
 
                 b.ToTable("MessageThreads");
+            });
+
+        modelBuilder.Entity("MeetWave.Data.DTOs.Messages.ScheduledMessage", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<int>("AttemptCount")
+                    .HasColumnType("int");
+
+                b.Property<string>("Body")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<int?>("CalendarEventId")
+                    .HasColumnType("int");
+
+                b.Property<int?>("Domain")
+                    .HasColumnType("int");
+
+                b.Property<int?>("EventRecipientFilter")
+                    .HasColumnType("int");
+
+                b.Property<string>("RecipientsGuidCSV")
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<DateTime>("SendAtDateTime")
+                    .HasColumnType("datetime2");
+
+                b.Property<string>("SenderId")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(450)");
+
+                b.Property<string>("Subject")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<bool?>("Success")
+                    .HasColumnType("bit");
+
+                b.HasKey("Id");
+
+                b.HasIndex("CalendarEventId");
+
+                b.HasIndex("SenderId");
+
+                b.ToTable("MessageQueue");
             });
 
         modelBuilder.Entity("MeetWave.Data.DTOs.Payments.EventInventory", b =>
@@ -1090,6 +1140,23 @@ partial class MeetWaveContextModelSnapshot : ModelSnapshot
                     .IsRequired();
 
                 b.Navigation("CreatedUser");
+            });
+
+        modelBuilder.Entity("MeetWave.Data.DTOs.Messages.ScheduledMessage", b =>
+            {
+                b.HasOne("MeetWave.Data.DTOs.Events.CalendarEvent", "Event")
+                    .WithMany()
+                    .HasForeignKey("CalendarEventId");
+
+                b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", "Sender")
+                    .WithMany()
+                    .HasForeignKey("SenderId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Event");
+
+                b.Navigation("Sender");
             });
 
         modelBuilder.Entity("MeetWave.Data.DTOs.Payments.EventInventory", b =>

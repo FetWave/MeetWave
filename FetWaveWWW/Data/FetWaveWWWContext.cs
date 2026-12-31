@@ -30,7 +30,9 @@ public class MeetWaveContext(DbContextOptions<MeetWaveContext> options) : Identi
     public DbSet<OrderReceipt> Receipts { get; set; }
 
     public DbSet<EventInventory> Inventory { get; set; }
+
     public virtual DbSet<ScheduledEmail> EmailQueue { get; set; }
+    public virtual DbSet<ScheduledMessage> MessageQueue { get; set; }
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
