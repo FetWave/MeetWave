@@ -1,20 +1,15 @@
-﻿using MeetWave.Data.DTOs.Events;
+﻿using MeetWave.Data.DTOs.Email;
+using MeetWave.Data.DTOs.Events;
 using MeetWave.Data.DTOs.Messages;
 using MeetWave.Data.DTOs.Payments;
 using MeetWave.Data.DTOs.Profile;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Hosting;
-using System.Reflection.Emit;
 
 namespace MeetWave.Data;
 
-public class MeetWaveContext : IdentityDbContext<IdentityUser>
+public class MeetWaveContext(DbContextOptions<MeetWaveContext> options) : IdentityDbContext(options)
 {
-    public MeetWaveContext(DbContextOptions<MeetWaveContext> options)
-        : base(options) { }
-
     public DbSet<CalendarEvent> Events { get; set; }
     public DbSet<Category> Categories { get; set; }
     public DbSet<DressCode> DressCodes { get; set; }
@@ -35,6 +30,7 @@ public class MeetWaveContext : IdentityDbContext<IdentityUser>
     public DbSet<OrderReceipt> Receipts { get; set; }
 
     public DbSet<EventInventory> Inventory { get; set; }
+    public virtual DbSet<ScheduledEmail> EmailQueue { get; set; }
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
