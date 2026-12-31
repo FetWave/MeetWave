@@ -18,7 +18,7 @@ builder.Services.AddDbContext<MeetWaveContext>(
     optionsLifetime: ServiceLifetime.Transient);
 
 builder.Services
-    .AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
+    .AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = false)
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<MeetWaveContext>();
 
@@ -45,6 +45,7 @@ builder.Services.AddTransient<MessagesService>();
 builder.Services.AddTransient<ProfilesService>();
 builder.Services.AddTransient<AuthHelperService>();
 builder.Services.AddTransient<OrdersService>();
+builder.Services.AddTransient<GroupsService>();
 
 builder.Services.AddAuthentication()
     .AddGoogle(googleOptions =>

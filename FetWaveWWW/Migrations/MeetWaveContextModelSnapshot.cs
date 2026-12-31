@@ -16,7 +16,7 @@ partial class MeetWaveContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261231011612_refactorMessages";
+    public override string LastMigrationId => "20261231183639_addGUKey";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -333,6 +333,137 @@ partial class MeetWaveContextModelSnapshot : ModelSnapshot
                 b.HasIndex("StateCode");
 
                 b.ToTable("Regions");
+            });
+
+        modelBuilder.Entity("MeetWave.Data.DTOs.Groups.Group", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<DateTime>("CreatedTS")
+                    .HasColumnType("datetime2");
+
+                b.Property<string>("CreatedUserId")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(450)");
+
+                b.Property<string>("Description")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<bool>("Private")
+                    .HasColumnType("bit");
+
+                b.Property<int?>("RegionId")
+                    .HasColumnType("int");
+
+                b.Property<Guid>("UniqueId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("Id");
+
+                b.HasIndex("CreatedUserId");
+
+                b.HasIndex("RegionId");
+
+                b.ToTable("Groups");
+            });
+
+        modelBuilder.Entity("MeetWave.Data.DTOs.Groups.GroupRole", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<int>("GroupId")
+                    .HasColumnType("int");
+
+                b.Property<int>("Priority")
+                    .HasColumnType("int");
+
+                b.Property<string>("RoleName")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("GroupId");
+
+                b.ToTable("GroupRoles");
+            });
+
+        modelBuilder.Entity("MeetWave.Data.DTOs.Groups.GroupRolePermission", b =>
+            {
+                b.Property<int>("GroupRoleId")
+                    .HasColumnType("int");
+
+                b.Property<int>("Permission")
+                    .HasColumnType("int");
+
+                b.HasKey("GroupRoleId", "Permission");
+
+                b.ToTable("GroupRolesPermissions");
+            });
+
+        modelBuilder.Entity("MeetWave.Data.DTOs.Groups.GroupUser", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<bool>("Approved")
+                    .HasColumnType("bit");
+
+                b.Property<bool>("Banned")
+                    .HasColumnType("bit");
+
+                b.Property<int>("GroupId")
+                    .HasColumnType("int");
+
+                b.Property<DateTime?>("TimeOutUntil")
+                    .HasColumnType("datetime2");
+
+                b.Property<string>("UserId")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(450)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("GroupId");
+
+                b.HasIndex("UserId");
+
+                b.ToTable("GroupUsers");
+            });
+
+        modelBuilder.Entity("MeetWave.Data.DTOs.Groups.GroupUserRole", b =>
+            {
+                b.Property<int>("GroupUserId")
+                    .HasColumnType("int");
+
+                b.Property<int>("RoleId")
+                    .HasColumnType("int");
+
+                b.Property<string>("GrantedByUserId")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(450)");
+
+                b.HasKey("GroupUserId", "RoleId");
+
+                b.HasIndex("GrantedByUserId");
+
+                b.ToTable("GroupUserRole");
             });
 
         modelBuilder.Entity("MeetWave.Data.DTOs.Messages.MessageLine", b =>
@@ -1060,6 +1191,75 @@ partial class MeetWaveContextModelSnapshot : ModelSnapshot
                 b.Navigation("User");
             });
 
+        modelBuilder.Entity("MeetWave.Data.DTOs.Groups.Group", b =>
+            {
+                b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", "User")
+                    .WithMany()
+                    .HasForeignKey("CreatedUserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("MeetWave.Data.DTOs.Events.Region", "Region")
+                    .WithMany()
+                    .HasForeignKey("RegionId");
+
+                b.Navigation("Region");
+
+                b.Navigation("User");
+            });
+
+        modelBuilder.Entity("MeetWave.Data.DTOs.Groups.GroupRole", b =>
+            {
+                b.HasOne("MeetWave.Data.DTOs.Groups.Group", "Group")
+                    .WithMany("Roles")
+                    .HasForeignKey("GroupId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Group");
+            });
+
+        modelBuilder.Entity("MeetWave.Data.DTOs.Groups.GroupRolePermission", b =>
+            {
+                b.HasOne("MeetWave.Data.DTOs.Groups.GroupRole", "Role")
+                    .WithMany("Permissions")
+                    .HasForeignKey("GroupRoleId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Role");
+            });
+
+        modelBuilder.Entity("MeetWave.Data.DTOs.Groups.GroupUser", b =>
+            {
+                b.HasOne("MeetWave.Data.DTOs.Groups.Group", "Group")
+                    .WithMany("Members")
+                    .HasForeignKey("GroupId")
+                    .OnDelete(DeleteBehavior.NoAction)
+                    .IsRequired();
+
+                b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", "User")
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Group");
+
+                b.Navigation("User");
+            });
+
+        modelBuilder.Entity("MeetWave.Data.DTOs.Groups.GroupUserRole", b =>
+            {
+                b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", "GrantedByUser")
+                    .WithMany()
+                    .HasForeignKey("GrantedByUserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("GrantedByUser");
+            });
+
         modelBuilder.Entity("MeetWave.Data.DTOs.Messages.MessageLine", b =>
             {
                 b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", "Author")
@@ -1336,6 +1536,18 @@ partial class MeetWaveContextModelSnapshot : ModelSnapshot
         modelBuilder.Entity("MeetWave.Data.DTOs.Events.EventRSVP", b =>
             {
                 b.Navigation("CheckinCodes");
+            });
+
+        modelBuilder.Entity("MeetWave.Data.DTOs.Groups.Group", b =>
+            {
+                b.Navigation("Members");
+
+                b.Navigation("Roles");
+            });
+
+        modelBuilder.Entity("MeetWave.Data.DTOs.Groups.GroupRole", b =>
+            {
+                b.Navigation("Permissions");
             });
 
         modelBuilder.Entity("MeetWave.Data.DTOs.Messages.MessageLine", b =>

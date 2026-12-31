@@ -1,0 +1,9 @@
+﻿@page "/groups"
+
+
+<h3>ViewGroups</h3>
+
+@(string.Join(", ", GroupNames ?? []))
+
+<input type="text" @bind="@groupName" />
+<button type="button" @onclick="@(async () => await MakeGroup())"

@@ -1,10 +1,12 @@
 ﻿using MeetWave.Data.DTOs.Email;
 using MeetWave.Data.DTOs.Events;
+using MeetWave.Data.DTOs.Groups;
 using MeetWave.Data.DTOs.Messages;
 using MeetWave.Data.DTOs.Payments;
 using MeetWave.Data.DTOs.Profile;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using System.Reflection.Emit;
 
 namespace MeetWave.Data;
 
@@ -34,6 +36,13 @@ public class MeetWaveContext(DbContextOptions<MeetWaveContext> options) : Identi
     public virtual DbSet<ScheduledEmail> EmailQueue { get; set; }
     public virtual DbSet<ScheduledMessage> MessageQueue { get; set; }
 
+    public virtual DbSet<Group> Groups { get; set; }
+    public virtual DbSet<GroupUser> GroupUsers { get; set; }
+    public virtual DbSet<GroupRole> GroupRoles { get; set; }
+    public virtual DbSet<GroupRolePermission> GroupRolesPermissions { get; set; }
+    public virtual DbSet<GroupUserRole> GroupUserRolePermissions { get; set; }
+    public virtual DbSet<GroupUserRole> GroupUserRoles { get; set; }
+
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
@@ -48,5 +57,18 @@ public class MeetWaveContext(DbContextOptions<MeetWaveContext> options) : Identi
         builder.Entity<CalendarEvent>()
             .HasMany(e => e.Categories)
             .WithMany(e => e.Events);
+
+        builder.Entity<GroupRole>()
+            .HasMany(e => e.Permissions)
+            .WithOne(e => e.Role);
+
+        builder.Entity<Group>()
+            .HasMany(e => e.Members);
+
+        builder.Entity<GroupUser>()
+            .HasOne(e => e.Group)
+            .WithMany(e => e.Members)
+            .HasForeignKey(e => e.GroupId)
+            .OnDelete(DeleteBehavior.NoAction);
     }
 }
